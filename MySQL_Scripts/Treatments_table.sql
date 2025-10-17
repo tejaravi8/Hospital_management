@@ -1,0 +1,90 @@
+CREATE TABLE Treatments (
+  Treatment_ID VARCHAR(50) PRIMARY KEY ,
+  Patient_ID VARCHAR(50),
+  Doctor_ID INT,
+  Department_ID VARCHAR(50),
+  Hospital_ID VARCHAR(50),
+  Treatment_Date date,
+  Treatment_Cost VARCHAR(50),
+  Outcome VARCHAR(50),   -- e.g. Success, Fail, succ, ok, faild
+  FOREIGN KEY (Patient_ID) REFERENCES Patients(Patient_ID),
+  FOREIGN KEY (Doctor_ID) REFERENCES Doctors(Doctor_ID),
+  FOREIGN KEY (Department_ID) REFERENCES Departments(Department_ID),
+  FOREIGN KEY (Hospital_ID) REFERENCES Hospitals(Hospital_ID)
+);
+
+INSERT INTO Treatments VALUES
+('T001', 'P001', 101, 'D001', 'H001', '2025-01-15', '5000', 'succ'),
+('T002', 'P002', 102, 'D002', 'H002', '2025-02-10', NULL, 'ok'),
+('T003', 'P003', 103, 'D003', 'H003', '2025-03-05', '7000', 'Faild'),
+('T004', 'P004', 104, 'D004', 'H004', '2025-04-20', '', 'done'),
+('T005', 'P001', 101, 'D001', 'H001', '2025-05-12', '6000', 'Success'),
+('T006', 'P002', 102, 'D002', 'H002', '2025-06-18', '5500', 'succes'),
+('T007', 'P005', 105, 'D001', 'H001', '2025-07-10', '5000', 'Succ'),
+('T008', 'P006', 106, 'D002', 'H002', '2025-08-15', 'NA', 'Ok'),
+('T009', 'P007', 103, 'D003', 'H003', '2025-09-20', '7000', 'faild'),
+('T010', 'P008', 104, 'D004', 'H004', '2025-10-25', '0', 'Done'),
+('T011', 'P009', 107, 'D005', 'H005', '2025-11-30', '8000', 'Success'),
+('T012', 'P010', 108, 'D006', 'H006', '2025-12-05', '6200', 'Succ'),
+('T013', 'P011', 107, 'D005', 'H005', '2025-12-15', '', 'ok'),
+('T014', 'P012', 108, 'D006', 'H006', '2025-12-20', NULL, 'done'),
+('T015', 'P001', 101, 'D001', 'H001', '2025-01-15', '5000', 'succ'), -- duplicate
+('T016', 'P002', 102, 'D002', 'H002', '2025-02-10', NULL, 'ok'), -- duplicate
+('T017', 'P003', 103, 'D003', 'H003', '2025-03-05', '7000', 'Faild'), -- duplicate
+('T018', 'P004', 104, 'D004', 'H004', '2025-04-20', '', 'done'), -- duplicate
+('T019', 'P009', 107, 'D005', 'H005', '2025-11-30', '8000', 'Success'), -- duplicate
+('T020', 'P010', 108, 'D006', 'H006', '2025-12-05', '6200', 'Succ'); -- duplicate
+
+INSERT INTO Treatments VALUES
+('T015', 'P011', 101, 'D001', 'H001', '2025-01-20', '5200', 'Success'),
+('T016', 'P012', 102, 'D002', 'H002', '2025-02-18', '4800', 'Success'),
+('T017', 'P013', 103, 'D003', 'H003', '2025-03-22', '7500', 'Fail'),
+('T018', 'P014', 104, 'D004', 'H004', '2025-04-10', '4300', 'Success'),
+('T019', 'P015', 107, 'D005', 'H005', '2025-05-05', '8100', 'Success'),
+('T020', 'P016', 108, 'D006', 'H006', '2025-06-12', '6100', 'Success'),
+('T021', 'P017', 112, 'D004', 'H004', '2025-07-08', '4500', 'Success'),
+('T022', 'P018', 113, 'D001', 'H009', '2025-08-14', '7000', 'Fail'),
+('T023', 'P019', 114, 'D002', 'H010', '2025-09-19', '5000', 'Success'),
+('T024', 'P020', 101, 'D001', 'H001', '2025-10-23', '5300', 'Success'),
+('T025', 'P021', 102, 'D002', 'H002', '2025-11-27', '4900', 'Success'),
+('T026', 'P022', 103, 'D003', 'H003', '2025-12-03', '7600', 'Fail'),
+('T027', 'P023', 104, 'D004', 'H004', '2025-12-18', '4200', 'Success'),
+('T028', 'P024', 107, 'D005', 'H005', '2025-12-28', '8200', 'Success'),
+('T029', 'P025', 108, 'D006', 'H006', '2026-01-05', '6000', 'Success'),
+('T030', 'P026', 112, 'D004', 'H004', '2026-01-15', '4600', 'Success'),
+('T031', 'P027', 113, 'D001', 'H009', '2026-02-10', '7100', 'Fail'),
+('T032', 'P028', 114, 'D002', 'H010', '2026-02-25', '5100', 'Success'),
+('T033', 'P029', 101, 'D001', 'H001', '2026-03-12', '5400', 'Success'),
+('T034', 'P030', 102, 'D002', 'H002', '2026-03-28', '4700', 'Success'),
+('T035', 'P011', 103, 'D003', 'H003', '2026-04-05', '7700', 'Fail'),
+('T036', 'P012', 104, 'D004', 'H004', '2026-04-20', '4400', 'Success'),
+('T037', 'P013', 107, 'D005', 'H005', '2026-05-10', '8300', 'Success'),
+('T038', 'P014', 108, 'D006', 'H006', '2026-05-25', '5900', 'Success'),
+('T039', 'P015', 112, 'D004', 'H004', '2026-06-08', '4700', 'Success'),
+('T040', 'P016', 113, 'D001', 'H009', '2026-06-22', '7200', 'Fail'),
+('T041', 'P017', 114, 'D002', 'H010', '2026-07-05', '5200', 'Success'),
+('T042', 'P018', 101, 'D001', 'H001', '2026-07-20', '5500', 'Success'),
+('T043', 'P019', 102, 'D002', 'H002', '2026-08-03', '4600', 'Success'),
+('T044', 'P020', 103, 'D003', 'H003', '2026-08-18', '7800', 'Fail');
+
+DELETE FROM Treatments
+WHERE Treatment_ID NOT IN (
+  SELECT Treatment_ID FROM (
+    SELECT 
+      Treatment_ID,
+      ROW_NUMBER() OVER (
+        PARTITION BY 
+          Patient_ID, Doctor_ID, Department_ID, Hospital_ID, Treatment_Date
+        ORDER BY Treatment_ID
+      ) AS rn
+    FROM Treatments
+  ) AS ranked
+  WHERE rn = 1
+);
+
+
+update treatments set Treatment_Cost=0 where lower(Treatment_Cost) in ("na",'null','','zero');
+update treatments set Treatment_Cost=0 where Treatment_Cost is null;
+update treatments set Treatment_Cost=0 where Treatment_Cost<=0;
+update treatments set Outcome="success" where lower(Outcome) in ("success","succ","ok","done","successs");
+update treatments set Outcome="fail" where lower(Outcome) in ("Faild","fail","failed");

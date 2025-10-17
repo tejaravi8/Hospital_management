@@ -1,0 +1,10 @@
+Doctor_ID,Doctor_Name,Department_ID,Hospital_ID,Experience_Years
+101,dr. ramesh,D001,H001,12
+102,unknown,D002,H002,8
+103,dr. anita,D003,H003,15
+104,unknown,D004,H004,5
+107,dr. meera,D005,H005,10
+108,dr. teja,D006,H006,7
+112,dr. sneha,D004,H004,9
+113,dr. kiran,D001,H009,11
+114,dr. anjali,D002,H010,6
